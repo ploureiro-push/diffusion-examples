@@ -52,7 +52,7 @@ static int on_value(
 {
     char *old_value_string;
     if (old_value == NULL) {
-        old_value_string = "NULL";
+        old_value_string = strdup("NULL");
     }
     else {
         DIFFUSION_TIME_SERIES_EVENT_T *old_event;
@@ -66,11 +66,14 @@ static int on_value(
 
         old_value_string = calloc(20, sizeof(char));
         sprintf(old_value_string, "%g", old_value_double);
+
+        diffusion_time_series_event_free(old_event);
+        diffusion_value_free(old_event_value);
     }
 
     char *new_value_string;
     if (new_value == NULL) {
-        new_value_string = "NULL";
+        new_value_string = strdup("NULL");
     }
     else {
         DIFFUSION_TIME_SERIES_EVENT_T *new_event;
@@ -83,6 +86,9 @@ static int on_value(
         read_diffusion_double_value(new_event_value, &new_value_double, NULL);
         new_value_string = calloc(20, sizeof(char));
         sprintf(new_value_string, "%g", new_value_double);
+
+        diffusion_time_series_event_free(new_event);
+        diffusion_value_free(new_event_value);
     }
 
     printf(
@@ -90,13 +96,8 @@ static int on_value(
         topic_path, old_value_string, new_value_string
     );
 
-    if (old_value != NULL) {
-        free(old_value_string);
-    }
-
-    if (new_value != NULL) {
-        free(new_value_string);
-    }
+    free(old_value_string);
+    free(new_value_string);
     return HANDLER_SUCCESS;
 }
 

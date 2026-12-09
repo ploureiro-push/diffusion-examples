@@ -41,10 +41,11 @@ static int on_fetch_result(
         char *topic_path = diffusion_topic_result_get_path(topic_result);
         DIFFUSION_VALUE_T *value = diffusion_topic_result_get_value(topic_result);
 
-        char *string_value;
+        char *string_value = NULL;
         read_diffusion_string_value(value, &string_value, NULL);
 
         printf("%s: %s\n", topic_path, string_value);
+        free(string_value);
     }
 
     if (diffusion_fetch_result_has_more(fetch_result)) {

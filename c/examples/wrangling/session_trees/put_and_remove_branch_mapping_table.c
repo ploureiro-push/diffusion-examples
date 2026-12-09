@@ -82,5 +82,8 @@ void run_example(
 
     session_close(session, NULL);
     session_free(session);
+
+    diffusion_branch_mapping_table_free(table);
+    diffusion_branch_mapping_table_builder_free(builder);
     MUTEX_TERMINATE
 }

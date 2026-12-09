@@ -321,7 +321,8 @@ void utils_print_security_roles(
 void utils_print_hash(
     HASH_T *hash,
     const char *pattern,
-    print_fn print_function
+    print_fn print_function,
+    bool free_value_string
 );
 
 bool utils_string_starts_with(
